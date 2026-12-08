@@ -7,6 +7,7 @@ fi
 
 readonly PACKAGES=(
     bash-language-server
+    gofumpt
     gopls
     kdl-lsp
     kdlfmt

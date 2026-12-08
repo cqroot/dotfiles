@@ -30,12 +30,15 @@ readonly PACKAGES=(
     nautilus-open-any-terminal # "Open Terminal Here" extension for Nautilus
     papirus-icon-theme         # Papirus icon theme
     loupe                      # GNOME image viewer
+    gnome-keyring
+    libsecret
 
     # Apps
     alacritty         # GPU-accelerated terminal emulator
     fcitx5            # Input method framework
     fcitx5-configtool # Graphical configuration tool for fcitx5
     fcitx5-rime       # Rime input engine
+    rime-ice-pinyin-git
 
     localsend
 

@@ -15,6 +15,7 @@ fi
 
 sudo pacman -Syyu --noconfirm &&
     sudo pacman -Sy --noconfirm --needed \
+        base-devel \
         bat \
         brave-bin \
         chezmoi \
@@ -40,6 +41,7 @@ sudo pacman -Syyu --noconfirm &&
         obsidian \
         opencode \
         papirus-icon-theme \
+        paru \
         python-pip \
         ripgrep \
         sqlite3 \
@@ -49,9 +51,13 @@ sudo pacman -Syyu --noconfirm &&
         zellij \
         zoxide
 
+paru -S --noconfirm visual-studio-code-bin
+
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 sudo flatpak remote-modify flathub --url=https://mirrors.ustc.edu.cn/flathub
 # sudo flatpak remote-modify flathub --url=https://mirrors.sjtug.sjtu.edu.cn/flathub
 #
 # sudo flatpak install -y flathub com.google.Chrome
+sudo flatpak install -y flathub com.tencent.WeChat
+sudo flatpak install -y flathub com.visualstudio.code
 sudo flatpak install -y flathub org.b3log.siyuan
