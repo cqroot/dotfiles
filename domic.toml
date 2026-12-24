@@ -55,6 +55,7 @@ path = "go"
 bin = "go"
 [go.target]
 linux = "~/.config/go"
+darwin = "~/Library/Application Support/go"
 windows = "~/AppData/Roaming/go"
 
 [ideavim]
@@ -85,6 +86,7 @@ path = "mpv"
 bin = "mpv"
 [mpv.target]
 linux = "~/.config/mpv"
+darwin = "~/.config/mpv"
 windows = "~/AppData/Roaming/mpv"
 
 [niri]
@@ -98,6 +100,7 @@ path = "npm/npmrc"
 bin = "npm"
 [npm.target]
 linux = "~/.npmrc"
+darwin = "~/.npmrc"
 
 [nu]
 path = "nushell"
@@ -110,6 +113,7 @@ path = "opencode"
 bin = "opencode"
 [opencode.target]
 linux = "~/.config/opencode"
+darwin = "~/.config/opencode"
 
 [nvim]
 path = "nvim"
@@ -142,12 +146,14 @@ path = "sqlite3"
 bin = "sqlite3"
 [sqlite3.target]
 linux = "~/.config/sqlite3"
+darwin = "~/.config/sqlite3"
 
 [zellij]
 path = "zellij"
 bin = "zellij"
 [zellij.target]
 linux = "~/.config/zellij"
+darwin = "~/.config/zellij"
 windows = "~/AppData/Roaming/Zellij"
 
 [zsh]
