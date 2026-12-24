@@ -34,12 +34,14 @@ path = "ghostty"
 bin = "ghostty"
 [ghostty.target]
 linux = "~/.config/ghostty"
+darwin = "~/Library/Application Support/com.mitchellh.ghostty"
 
 [git]
 path = "git"
 bin = "git"
 [git.target]
 linux = "~/.config/git"
+darwin = "~/.config/git"
 windows = "~/.config/git"
 
 [go]
@@ -107,6 +109,7 @@ path = "nvim"
 bin = "nvim"
 [nvim.target]
 linux = "~/.config/nvim"
+darwin = "~/.config/nvim"
 windows = "~/AppData/Local/nvim"
 
 [pip]
