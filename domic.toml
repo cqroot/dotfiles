@@ -71,6 +71,7 @@ path = "lazygit"
 bin = "lazygit"
 [lazygit.target]
 linux = "~/.config/lazygit"
+darwin = "~/Library/Application Support/lazygit"
 windows = "~/AppData/Local/lazygit"
 
 [mpv]
@@ -142,3 +143,10 @@ bin = "zellij"
 [zellij.target]
 linux = "~/.config/zellij"
 windows = "~/AppData/Roaming/Zellij"
+
+[zsh]
+path = "zsh/zshrc"
+bin = "zsh"
+[zsh.target]
+linux = "~/.zshrc"
+darwin = "~/.zshrc"

@@ -1,0 +1,75 @@
+# Interactive shells only.
+[[ -o interactive ]] || return
+
+# Environment
+export EDITOR=nvim
+export VISUAL=nvim
+export PAGER=bat
+export MANPAGER='nvim +Man!'
+export GOPATH="$HOME/go"
+
+# Path (highest priority first, with duplicates removed)
+typeset -U path PATH
+path=(
+	"$HOME/.bin"
+	"$HOME/.secret_bin"
+	"$HOME/.local/bin"
+	"$HOME/.cargo/bin"
+	"$HOME/.npm-global/bin"
+	"$GOPATH/bin"
+	$path
+)
+export PATH
+
+# Aliases
+alias srczsh='source ~/.zshrc'
+alias ls='ls --color=auto'
+alias ll='ls --color=auto -lh --group-directories-first'
+alias la='ls --color=auto -lha --group-directories-first'
+alias l.="ls --color=auto -A | grep -E '^\.'"
+alias grep='grep --color=auto'
+alias gs='git status'
+alias gll="git log --pretty=format:'%C(yellow)%h %Cgreen%ad %Creset%s' --date=short"
+alias gl="git log --pretty=format:'%C(yellow)%h %Cgreen%ad %Creset%s' --date=short -n 20"
+alias gd='git diff'
+alias gdc='git diff --cached'
+alias paru='env all_proxy=http://127.0.0.1:7890 paru'
+alias srctmux='tmux source-file ~/.config/tmux/tmux.conf'
+alias tl='tmux ls'
+alias tn='tmux new -s $(basename "$PWD")'
+alias ta='tmux attach -t'
+alias nvi='nvim'
+alias vim='nvim'
+alias lg='lazygit'
+alias oc='opencode'
+alias dm='domic'
+
+function dmcd {
+	local dir
+	dir="$(domic configdir)" || return
+	builtin cd -- "$dir"
+}
+
+export FZF_DEFAULT_OPTS='--cycle --border=rounded --pointer=• --prompt="❯ "'
+
+if (( $+commands[fzf] )); then
+	source <(fzf --zsh)
+fi
+
+if (( $+commands[zoxide] )); then
+	eval "$(zoxide init zsh --cmd cd)"
+fi
+
+if (( $+commands[starship] )); then
+	eval "$(starship init zsh)"
+fi
+
+function y {
+	local tmp cwd
+	tmp="$(mktemp -t 'yazi-cwd.XXXXXX')" || return
+	command yazi "$@" --cwd-file="$tmp"
+	if IFS= read -r -d '' cwd < "$tmp" && [[ -d "$cwd" && "$cwd" != "$PWD" ]]; then
+		builtin cd -- "$cwd"
+	fi
+	command rm -f -- "$tmp"
+}
