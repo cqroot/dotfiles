@@ -4,7 +4,7 @@ description: 分析暂存区改动，生成 Angular 风格 commit message（仅�
 
 ## 任务
 
-请分析以下 Git 暂存区（已执行 `git add`）的改动，生成一个符合 Angular 规范的 commit message。
+分析当前 Git 暂存区（已执行 `git add`）的改动，生成一个符合 Angular 规范的 commit message。
 
 ## 约束
 
@@ -13,4 +13,4 @@ description: 分析暂存区改动，生成 Angular 风格 commit message（仅�
 
 ## 暂存区改动
 
-!`git diff --cached`
+使用 Bash 工具执行 `git diff --cached` 获取暂存区的完整改动，再完成上述任务。

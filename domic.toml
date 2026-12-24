@@ -17,6 +17,12 @@ bin = "cargo"
 [cargo.target]
 linux = "~/.cargo"
 
+[dsh]
+path = "dsh"
+[dsh.target]
+linux = "~/.dsh"
+darwin = "~/.dsh"
+
 [fish]
 path = "fish"
 bin = "fish"
