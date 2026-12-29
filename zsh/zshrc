@@ -21,11 +21,17 @@ path=(
 )
 export PATH
 
+# Completion
+if (( ! $+functions[compdef] )); then
+	autoload -Uz compinit && compinit
+fi
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
 # Aliases
 alias srczsh='source ~/.zshrc'
 alias ls='ls --color=auto'
-alias ll='ls --color=auto -lh --group-directories-first'
-alias la='ls --color=auto -lha --group-directories-first'
+alias ll='ls --color=auto -lh'
+alias la='ls --color=auto -lha'
 alias l.="ls --color=auto -A | grep -E '^\.'"
 alias grep='grep --color=auto'
 alias gs='git status'
